@@ -8,7 +8,11 @@ import {
   FiX, FiCheck, FiAlertCircle
 } from 'react-icons/fi';
 
+const ADMIN_PASSWORD = 'om1234';
+
 export default function AdminDashboard() {
+  const [authenticated, setAuthenticated] = useState(false);
+  const [password, setPassword] = useState('');
   const [contacts, setContacts] = useState([]);
   const [stats, setStats] = useState({ total: 0, new: 0, read: 0, replied: 0 });
   const [loading, setLoading] = useState(true);
@@ -18,9 +22,41 @@ export default function AdminDashboard() {
   const [selectedContact, setSelectedContact] = useState(null);
   const [toast, setToast] = useState({ show: false, message: '', type: '' });
 
+  const handleLogin = (e) => {
+    e.preventDefault();
+    if (password === ADMIN_PASSWORD) {
+      setAuthenticated(true);
+    } else {
+      alert('Incorrect password!');
+    }
+  };
+
   useEffect(() => {
     fetchContacts();
   }, []);
+
+  if (!authenticated) {
+    return (
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f3f4f6' }}>
+        <form onSubmit={handleLogin} style={{ background: 'white', padding: '2rem', borderRadius: '12px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)', width: '100%', maxWidth: '400px' }}>
+          <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '1.5rem', textAlign: 'center' }}>Admin Login</h1>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Enter admin password"
+            style={{ width: '100%', padding: '0.75rem', border: '1px solid #d1d5db', borderRadius: '8px', marginBottom: '1rem' }}
+          />
+          <button type="submit" style={{ width: '100%', padding: '0.75rem', background: '#2563eb', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600' }}>
+            Login
+          </button>
+          <p style={{ marginTop: '1rem', fontSize: '0.875rem', color: '#6b7280', textAlign: 'center' }}>
+            Default password: om1234
+          </p>
+        </form>
+      </div>
+    );
+  }
 
   const showToast = (message, type = 'success') => {
     setToast({ show: true, message, type });
@@ -220,6 +256,12 @@ export default function AdminDashboard() {
               <p className="text-gray-500">Manage your contacts and messages</p>
             </div>
             <div className="flex gap-3">
+              <button
+                onClick={() => setAuthenticated(false)}
+                className="px-4 py-2 bg-red-500 text-white rounded-xl hover:bg-red-600 transition-colors"
+              >
+                Logout
+              </button>
               <button
                 onClick={() => setDarkMode(!darkMode)}
                 className="p-3 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
