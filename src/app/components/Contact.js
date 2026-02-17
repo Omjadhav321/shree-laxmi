@@ -47,9 +47,9 @@ export default function Contact() {
   };
 
   const contactInfo = [
-    { icon: <FiMail />, title: 'Email', value: 'hello@shreelaxmi.com', href: 'mailto:hello@shreelaxmi.com' },
-    { icon: <FiPhone />, title: 'Phone', value: '+1 (234) 567-890', href: 'tel:+1234567890' },
-    { icon: <FiMapPin />, title: 'Address', value: '123 Creative Street, Design City', href: '#' },
+    { icon: <FiMail />, title: 'Email', value: '65eomjadhav@gmail.com', href: 'mailto:65eomjadhav@gmail.com' },
+    { icon: <FiPhone />, title: 'Phone', value: '+91 8484997445', href: 'tel:+918484997445' },
+    { icon: <FiMapPin />, title: 'Address', value: 'India', href: '#' },
   ];
 
   return (
