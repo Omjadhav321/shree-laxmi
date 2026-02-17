@@ -1,0 +1,22 @@
+[
+  {
+    "id": "1771259366956",
+    "name": "Om Jadhav",
+    "email": "65eomjadhav@gmail.com",
+    "subject": "test",
+    "message": "test 1",
+    "status": "new",
+    "ip": "::1",
+    "createdAt": "2026-02-16T16:29:26.957Z"
+  },
+  {
+    "id": "1771293299601",
+    "name": "Om Jadhav",
+    "email": "65eomjadhav@gmail.com",
+    "subject": "test 2 ",
+    "message": "hi",
+    "status": "new",
+    "ip": "::1",
+    "createdAt": "2026-02-17T01:54:59.601Z"
+  }
+]

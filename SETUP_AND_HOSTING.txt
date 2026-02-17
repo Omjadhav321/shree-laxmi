@@ -1,0 +1,308 @@
+================================================================================
+                    SHREE LAXMI AGENCY - SETUP & HOSTING GUIDE
+================================================================================
+
+TABLE OF CONTENTS
+-----------------
+1. Project Overview
+2. Local Development Setup
+3. Project Structure
+4. API Documentation
+5. Admin Dashboard Access
+6. Hosting Options
+7. Deployment Instructions
+8. Environment Variables
+9. Troubleshooting
+
+================================================================================
+1. PROJECT OVERVIEW
+================================================================================
+
+Shree Laxmi Creative Agency Website
+- Main Website: Portfolio site with contact form
+- Admin Dashboard: Manage contact form submissions
+- Backend: Node.js + Express API
+- Database: JSON file-based storage
+
+TECH STACK:
+-----------
+- Frontend: HTML5, CSS3, Vanilla JavaScript
+- Backend: Node.js, Express.js
+- Database: JSON file (data/contacts.json)
+- Dependencies: express, cors
+
+================================================================================
+2. LOCAL DEVELOPMENT SETUP
+================================================================================
+
+PREREQUISITES:
+--------------
+- Node.js (v14 or higher) installed
+- npm (comes with Node.js)
+
+INSTALLATION STEPS:
+-------------------
+1. Open terminal/command prompt
+2. Navigate to project folder:
+   cd "C:\Users\65eom\OneDrive\Documents\Webdevlopment\SHREE LAXMI"
+
+3. Install dependencies:
+   npm install
+
+4. Start the server:
+   npm start
+
+   OR for development (auto-restart on changes):
+   npm run dev
+
+5. Access the website:
+   - Main Site: http://localhost:3000
+   - Admin Dashboard: http://localhost:3000/admin
+
+DEFAULT PORT: 3000
+To change port, set environment variable: PORT=8080
+
+================================================================================
+3. PROJECT STRUCTURE
+================================================================================
+
+SHREE LAXMI/
+├── data/
+│   └── contacts.json          # Contact form submissions database
+├── node_modules/              # Installed dependencies
+├── public/
+│   ├── index.html            # Main website
+│   └── admin.html            # Admin dashboard
+├── package.json              # Project configuration
+├── package-lock.json         # Dependency lock file
+├── server.js                 # Express server & API
+└── SETUP_AND_HOSTING.txt     # This file
+
+================================================================================
+4. API DOCUMENTATION
+================================================================================
+
+BASE URL: http://localhost:3000/api
+
+ENDPOINTS:
+----------
+
+1. SUBMIT CONTACT FORM
+   POST /api/contact
+   Body: {
+     "name": "John Doe",
+     "email": "john@example.com",
+     "subject": "Project Inquiry",
+     "message": "Hello, I need a website..."
+   }
+   Response: { "success": true, "message": "Thank you!", "id": "123" }
+
+2. GET ALL CONTACTS (Admin)
+   GET /api/contact
+   Response: {
+     "success": true,
+     "stats": { "total": 10, "new": 3, "read": 4, "replied": 3 },
+     "data": [...contacts...]
+   }
+
+3. UPDATE CONTACT STATUS
+   PUT /api/contact/:id
+   Body: { "status": "read" | "replied" }
+   Response: { "success": true, "message": "Status updated" }
+
+4. DELETE SINGLE CONTACT
+   DELETE /api/contact/:id
+   Response: { "success": true, "message": "Contact deleted" }
+
+5. DELETE ALL CONTACTS
+   DELETE /api/contact
+   Response: { "success": true, "message": "All contacts deleted" }
+
+================================================================================
+5. ADMIN DASHBOARD ACCESS
+================================================================================
+
+URL: http://localhost:3000/admin
+
+FEATURES:
+---------
+- View all contact form submissions
+- Statistics overview (Total, New, Pending, Replied)
+- Search and filter messages
+- Mark messages as read/replied
+- Delete individual or all messages
+- Export data to JSON file
+- Dark mode toggle
+- Auto-refresh every 30 seconds
+
+NOTE: Currently no authentication required. Add auth for production use.
+
+================================================================================
+6. HOSTING OPTIONS
+================================================================================
+
+OPTION A: RENDER.COM (Recommended - Free)
+-----------------------------------------
+1. Push code to GitHub
+2. Go to https://render.com and sign up
+3. Click "New +" → "Web Service"
+4. Connect your GitHub repository
+5. Configure:
+   - Build Command: npm install
+   - Start Command: npm start
+   - Environment: Node
+6. Click "Create Web Service"
+7. Render will provide a URL like: https://shree-laxmi.onrender.com
+
+OPTION B: HEROKU
+----------------
+1. Install Heroku CLI
+2. Login: heroku login
+3. Create app: heroku create shree-laxmi-agency
+4. Deploy: git push heroku main
+5. Open: heroku open
+
+OPTION C: VERCEL
+----------------
+Note: Requires serverless adapter for Express
+1. Install Vercel CLI: npm i -g vercel
+2. Run: vercel
+3. Follow prompts
+
+OPTION D: VPS (DigitalOcean, AWS EC2, Linode)
+---------------------------------------------
+1. SSH into your server
+2. Install Node.js and npm
+3. Clone your repository
+4. Run: npm install
+5. Use PM2 to keep app running: npm install -g pm2
+6. Start: pm2 start server.js
+7. Configure Nginx as reverse proxy (recommended)
+
+OPTION E: SHARED HOSTING (cPanel)
+----------------------------------
+1. Check if your host supports Node.js
+2. Upload files via FTP/File Manager
+3. Use cPanel's "Setup Node.js App" feature
+4. Configure application path and start file (server.js)
+
+================================================================================
+7. DEPLOYMENT INSTRUCTIONS (Render.com Example)
+================================================================================
+
+STEP 1: PREPARE FOR PRODUCTION
+------------------------------
+1. Update package.json (if needed):
+   "engines": {
+     "node": ">=14.0.0"
+   }
+
+2. Create .gitignore file:
+   node_modules/
+   data/contacts.json
+   .env
+
+3. Commit all changes to Git:
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git push origin main
+
+STEP 2: DEPLOY TO RENDER
+------------------------
+1. Go to dashboard.render.com
+2. New → Web Service
+3. Connect GitHub repo
+4. Settings:
+   - Name: shree-laxmi-agency
+   - Runtime: Node
+   - Build Command: npm install
+   - Start Command: npm start
+   - Plan: Free
+5. Create Web Service
+
+STEP 3: VERIFY DEPLOYMENT
+-------------------------
+- Website: https://your-app-name.onrender.com
+- Admin: https://your-app-name.onrender.com/admin
+
+================================================================================
+8. ENVIRONMENT VARIABLES
+================================================================================
+
+Create a .env file for local development (optional):
+
+PORT=3000                          # Server port (default: 3000)
+NODE_ENV=production                # Environment mode
+ADMIN_PASSWORD=your_password       # For future auth implementation
+
+To use .env file:
+1. Install dotenv: npm install dotenv
+2. Add to server.js: require('dotenv').config()
+
+================================================================================
+9. TROUBLESHOOTING
+================================================================================
+
+ISSUE: Port already in use
+--------------------------
+Solution 1: Kill process on port 3000
+  Windows: netstat -ano | findstr :3000
+           taskkill /PID <PID> /F
+  Mac/Linux: lsof -ti:3000 | xargs kill -9
+
+Solution 2: Use different port
+  PORT=8080 npm start
+
+ISSUE: npm install fails
+------------------------
+1. Clear npm cache: npm cache clean --force
+2. Delete node_modules folder
+3. Delete package-lock.json
+4. Run npm install again
+
+ISSUE: API not responding
+-------------------------
+1. Check server is running: curl http://localhost:3000/api/contact
+2. Check firewall/antivirus isn't blocking
+3. Verify data folder exists and is writable
+
+ISSUE: Contact form not submitting
+----------------------------------
+1. Check browser console for errors
+2. Verify server is running
+3. Check network tab for API response
+4. Ensure CORS is enabled (already configured in server.js)
+
+ISSUE: Data not persisting on hosting
+-------------------------------------
+- Some hosting platforms reset filesystem on redeploy
+- For production, consider upgrading to MongoDB/PostgreSQL
+- For Render: Data persists on free tier but may reset
+
+================================================================================
+UPGRADING TO DATABASE (Optional)
+================================================================================
+
+For production with persistent storage, replace JSON file with MongoDB:
+
+1. Install MongoDB driver:
+   npm install mongoose
+
+2. Update server.js to use MongoDB Atlas or local MongoDB
+
+3. Set environment variable:
+   MONGODB_URI=mongodb+srv://user:pass@cluster.mongodb.net/shree-laxmi
+
+================================================================================
+CONTACT & SUPPORT
+================================================================================
+
+For issues or questions:
+- Express docs: https://expressjs.com
+- Node.js docs: https://nodejs.org
+- Deployment help: Check hosting provider documentation
+
+================================================================================
+                              END OF DOCUMENT
+================================================================================
